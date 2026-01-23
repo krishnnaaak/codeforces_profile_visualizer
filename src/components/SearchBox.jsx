@@ -42,10 +42,8 @@ const SearchBox = ({ setUserInfo, setUserRatings, setUserProblems }) => {
 
     try {
       // Verify API endpoint configuration
-      const API_BASE = import.meta.env.VITE_CF_URL;
-      if (!API_BASE || !API_BASE.startsWith("http")) {
-        throw new Error("API endpoint misconfigured. Check environment variables.");
-      }
+     const API_BASE =
+         import.meta.env.VITE_CF_URL || "https://codeforces.com/api";
 
       // Add timeout handling
       const timeoutId = setTimeout(() => {
