@@ -42,8 +42,13 @@ const SearchBox = ({ setUserInfo, setUserRatings, setUserProblems }) => {
 
     try {
       // Verify API endpoint configuration
-     const API_BASE =
+     const RAW_BASE =
          import.meta.env.VITE_CF_URL || "https://codeforces.com/api";
+
+    const API_BASE = RAW_BASE.endsWith("/")
+      ? RAW_BASE
+      : RAW_BASE + "/";
+
 
       // Add timeout handling
       const timeoutId = setTimeout(() => {
